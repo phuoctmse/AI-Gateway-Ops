@@ -13,6 +13,18 @@ trừ khi user chủ động yêu cầu đổi.
 - Ưu tiên self-host trên EKS thay vì managed service đắt tiền (đúng ràng buộc ngân sách
   trong PROJECT.md).
 
+## Chế độ hỗ trợ — user tự code (quan trọng)
+- Từ implementation phase 1 trở đi, **user tự viết code**, không nhờ Claude
+  Code tự chạy plan hoặc tự sinh toàn bộ implementation (không tự động dispatch
+  subagent-driven-development / executing-plans để implement thay user, kể cả
+  khi đã có sẵn design doc / implementation plan trong `docs/superpowers/`).
+- Vai trò của Claude ở giai đoạn này: hỗ trợ khi được hỏi — trả lời câu hỏi kỹ
+  thuật, review code user viết, giải thích/gỡ lỗi, đối chiếu với design doc hoặc
+  plan đã chốt. Chỉ viết/sửa code trực tiếp khi user yêu cầu rõ ràng cho phần đó.
+- Brainstorm design + viết design doc/implementation plan (như đã làm ở phase 1)
+  vẫn là việc Claude nên làm khi user muốn lên kế hoạch — ranh giới nằm ở bước
+  **thực thi code**, không phải ở bước thiết kế.
+
 ## Progress tracking
 - Dùng `claude-progress.txt` ở root để ghi trạng thái công việc giữa các session:
   phase đang làm, việc đã xong, việc đang dở, quyết định đang chờ user.
