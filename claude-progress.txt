@@ -1,1 +1,32 @@
-# Progress Log\n[chưa có gì — sẽ cập nhật sau mỗi session]
+# Progress Log
+
+## 2026-11-28
+- Phase hiện tại: 1 (core gateway, Docker Compose local) — đang dở:
+  docker-compose.yml + litellm/ + nginx/ chưa commit.
+- Quyết định: chuyển sang local-first vì chi phí. Phase 1–5 chạy local
+  (Compose → K8s local), phase 6 mới migrate lên AWS (Terraform, EKS, Secrets
+  Manager, cost-control). Đã cập nhật PROJECT.md + CLAUDE.md.
+- Quyết định chờ user: xem bảng "Quyết định chờ user" cuối
+  docs/implementation-plan.md (nguồn duy nhất, không chép lại ở đây).
+- Đã chốt Kafka use case (phase 3): gateway publish usage/audit event mỗi request
+  qua callback LiteLLM → consumer audit-log writer (phase 3) + cost aggregator
+  cho cost dashboard (phase 5). Ghi ở PROJECT.md.
+- Quyết định: dùng Floci (chính) + AWS Emulator (đối chiếu) làm AWS self-host;
+  phase 6 chia 6a (emulator) → 6b (AWS thật ngắn hạn rồi destroy). Đã ghi
+  PROJECT.md.
+- Research AWS Emulator xong (kết luận ghi ở PROJECT.md, đã spot-check 3 điểm
+  chính + số issue).
+  Việc chờ user (đều là thao tác công khai trên GitHub, user tự làm):
+  👍 #56 #250 #20 #3 #419 #474 #535; chạy repro rồi mới mở issue "Lambda thiếu eks";
+  comment ca GitLab OIDC vào #474. Còn phải kiểm chứng Floci cho: chạy workload
+  thật trên EKS, docker push ECR, OIDC issuer ngoài.
+- Dọn tài liệu cho nhất quán: xóa docs/learning-roadmap.md,
+  docs/phase1-requirements.md, docs/research/result.md; tạo
+  docs/implementation-plan.md (plan mức milestone cho 6 phase, nơi duy nhất chứa
+  chi tiết phase); CLAUDE.md đổi quy ước requirement doc → implementation-plan.
+  PROJECT.md: CRD ghi rõ là milestone cuối không bắt buộc của phase 2 (lùi được
+  sau phase 5); cost dashboard lấy dữ liệu từ cost aggregator; tách state runtime
+  của agent (checkpointer) khỏi claude-progress.txt.
+- Gap so với JD chờ user quyết (ghi ở PROJECT.md): MySQL/MongoDB/ELK chưa có
+  trong stack; chưa có tài liệu map control ISO 27001; emulator + AWS thật ngắn
+  hạn ≠ production experience AWS.
