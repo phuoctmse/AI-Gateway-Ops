@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker compose:*)",
+      "Bash(docker:*)",
+      "Bash(git:*)",
+      "Bash(curl:*)",
+      "WebFetch(domain:docs.litellm.ai)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "grep -q '\\.env$' <<< \"$CLAUDE_TOOL_INPUT\" && echo 'Blocked: .env is git-ignored, edit .env.example instead' && exit 2 || exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}
