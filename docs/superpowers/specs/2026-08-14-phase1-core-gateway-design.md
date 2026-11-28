@@ -18,7 +18,7 @@ phải rebuild lại nó.
 - Custom audit-log callback ghi full request/response body (phase 3 —
   observability + audit log).
 - Deploy K8s/Helm/GitLab CI (phase 2).
-- Terraform IaC, AWS Secrets Manager (phase 4).
+- Terraform IaC, AWS Secrets Manager (phase 6).
 - `/team/new` (LiteLLM team object thật) — phase 1 chỉ gắn nhãn team qua
   `metadata`, không tạo team entity.
 - Rate-limit/IP allowlist ở tầng Nginx — chỉ có 1 tầng rate-limit (LiteLLM +
